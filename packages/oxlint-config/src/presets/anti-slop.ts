@@ -29,5 +29,9 @@ export const antiSlop = {
     // `anti-slop/no-reflect-apply` bans.
     "typescript/consistent-indexed-object-style": "off",
     "unicorn/prefer-reflect-apply": "off",
+    // anti-slop asks for a type parameter where this rule asks for `unknown`
+    // or `object`, and a type the caller names, such as a decoded output, is
+    // a type parameter used once.
+    "typescript/no-unnecessary-type-parameters": "off",
   },
 } satisfies OxlintConfig;

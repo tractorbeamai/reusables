@@ -60,5 +60,24 @@ export const core = {
     "unicorn/number-literal-case": "off",
     // `while (true)` loops on purpose, until a read reports it's done.
     "typescript/no-unnecessary-condition": ["error", { allowConstantLoopConditions: true }],
+    // `||` reads an empty string as missing, as an unset variable is, and
+    // `Boolean(a || b)` asks whether any is truthy.
+    "typescript/prefer-nullish-coalescing": [
+      "error",
+      { ignoreBooleanCoercion: true, ignorePrimitives: { string: true } },
+    ],
+    // A switch's `default` handles every case it doesn't name.
+    "typescript/switch-exhaustiveness-check": [
+      "error",
+      { considerDefaultExhaustiveForUnions: true },
+    ],
+    // An `undefined` argument a parameter requires is not useless.
+    "unicorn/no-useless-undefined": ["error", { checkArguments: false }],
+    // A callback may return nothing early with a bare `return;`.
+    "eslint/array-callback-return": ["error", { allowImplicit: true }],
+    // The last callback of a chain has nothing to hand on.
+    "promise/always-return": ["error", { ignoreLastCallback: true }],
+    // Connect middleware hands a failed promise to `next`.
+    "promise/no-callback-in-promise": ["error", { exceptions: ["next"] }],
   },
 } satisfies OxlintConfig;

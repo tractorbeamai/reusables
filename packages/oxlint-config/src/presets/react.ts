@@ -35,6 +35,17 @@ export const react = {
     // A Tailwind container-query variant such as `@md:` on the element that
     // declares the container never matches.
     "landmines/no-self-container-query": "error",
+    // TanStack Router redirects and reports a missing route by throwing values
+    // that are not Errors.
+    "typescript/only-throw-error": [
+      "error",
+      {
+        allow: [
+          { from: "package", package: "@tanstack/router-core", name: "Redirect" },
+          { from: "package", package: "@tanstack/router-core", name: "NotFoundError" },
+        ],
+      },
+    ],
     "jsx-a11y/anchor-has-content": "warn",
     "jsx-a11y/autocomplete-valid": "warn",
     "jsx-a11y/click-events-have-key-events": "warn",

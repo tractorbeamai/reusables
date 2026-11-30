@@ -14,5 +14,7 @@ export const playwright = {
     "playwright/no-nth-methods": "error",
     "playwright/no-raw-locators": "error",
     "playwright/no-wait-for-timeout": "error",
+    // Playwright's `Locator.innerText()` is not the DOM property.
+    "unicorn/prefer-dom-node-text-content": "off",
   },
 } satisfies Omit<OxlintOverride, "files">;

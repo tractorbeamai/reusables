@@ -1,5 +1,11 @@
 # @tractorbeam/vale-config
 
+## 0.3.0
+
+### Minor Changes
+
+- 894c941: Ship Google's, ai-tells', Microsoft's, and Red Hat's styles inside the package, so `vale sync` installs every style from npm without downloading anything.
+
 ## 0.2.0
 
 ### Minor Changes

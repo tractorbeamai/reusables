@@ -1,4 +1,37 @@
-import type { OxlintConfig } from "vite-plus/lint";
+import type { DummyRuleMap, OxlintConfig } from "vite-plus/lint";
+
+/**
+ * The shared rules that shadcn's registry code doesn't follow, off, for an
+ * override whose `files` match components copied in from the registry and
+ * kept as it writes them: `{ files: ["src/components/ui/**"], rules:
+ * shadcnRegistryOff }`. The `shadcn` preset turns them off in
+ * every `components/ui` folder. Components a project writes itself keep them.
+ */
+export const shadcnRegistryOff = {
+  "eslint/complexity": "off",
+  "jsx-a11y/click-events-have-key-events": "off",
+  "jsx-a11y/prefer-tag-over-role": "off",
+  "react/button-has-type": "off",
+  "react/function-component-definition": "off",
+  "react/hook-use-state": "off",
+  "react/no-danger": "off",
+  "react-doctor/effect-needs-cleanup": "off",
+  "react-doctor/no-locale-format-in-render": "off",
+  "react-doctor/no-prop-callback-in-effect": "off",
+  "react-doctor/prefer-dynamic-import": "off",
+  "react-doctor/rerender-memo-before-early-return": "off",
+  "react-doctor/use-lazy-motion": "off",
+  "typescript/no-deprecated": "off",
+  "typescript/no-unnecessary-condition": "off",
+  "typescript/no-unnecessary-type-assertion": "off",
+  "typescript/no-unnecessary-type-conversion": "off",
+  "typescript/no-unnecessary-type-parameters": "off",
+  "typescript/no-unsafe-type-assertion": "off",
+  "typescript/prefer-nullish-coalescing": "off",
+  "typescript/restrict-template-expressions": "off",
+  "ui/no-icon-class-in-button": "off",
+  "ui/no-pages-in-components": "off",
+} satisfies DummyRuleMap;
 
 /**
  * `@shadcn/lint`'s design-system rules, as Ultracite's `shadcn` preset sets
@@ -27,6 +60,7 @@ export const shadcn = {
       // own variant functions, such as `buttonVariants()`, as class values.
       files: ["**/components/ui/**"],
       rules: {
+        ...shadcnRegistryOff,
         "shadcn/no-arbitrary-values": "off",
         "shadcn/no-restyle": "off",
         "shadcn/require-static-classes": "off",

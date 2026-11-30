@@ -79,6 +79,19 @@ const effectTestOverride = {
 } satisfies OxlintOverride;
 
 /**
+ * Tests, their fixtures and helpers, and test directories state the shape they
+ * expect, such as `toMatchObject({ _tag: "ConflictProblem" })`, and build wire
+ * values a decoder must accept.
+ */
+const effectTestCodeOverride = {
+  files: ["**/*.{test,spec,fixture,test-utils}.{ts,tsx}", "**/test/**", "**/e2e/**"],
+  rules: {
+    "anti-slop-effect/no-manual-tag-comparison": "off",
+    "anti-slop-effect/no-manual-tagged-construction": "off",
+  },
+} satisfies OxlintOverride;
+
+/**
  * Exceptions to the shared rules that exist only because of Effect's idioms.
  */
 const effectIdiomRules = {
@@ -102,6 +115,17 @@ const effectIdiomRules = {
   "eslint/no-underscore-dangle": ["error", { allow: ["_tag"] }],
   // Effect's modules are imported as namespaces.
   "import/no-namespace": "off",
+  // A `pipe` reads as a promise chain whose callback returns a value, and
+  // Effect's and Alchemy's types write `{}`, as in `Literal | (string & {})`
+  // and an interface that only names a schema's type.
+  "typescript/strict-void-return": "off",
+  "typescript/ban-types": "off",
+  "typescript/no-empty-interface": "off",
+  // An `async` function without `await` still returns a promise and rejects
+  // on a throw, as a stub for a promise-returning interface must; Effect code
+  // seldom writes `async` at all.
+  "eslint/require-await": "off",
+  "typescript/require-await": "off",
 } satisfies DummyRuleMap;
 
 /**
@@ -203,6 +227,6 @@ export function effect() {
     plugins: loadPreset("strict").plugins,
     jsPlugins: [effectPlugin, effectStylePlugin, antiSlopEffectPlugin],
     rules: effectRules(),
-    overrides: [effectTestOverride],
+    overrides: [effectTestOverride, effectTestCodeOverride],
   } satisfies OxlintConfig;
 }

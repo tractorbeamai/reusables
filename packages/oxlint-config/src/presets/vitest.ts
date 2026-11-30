@@ -57,6 +57,8 @@ export const vitest = {
         "landmines/no-clipboard-read-text": "error",
         // `expect(value, message)` labels the assertion's failure.
         "vitest/valid-expect": ["error", { maxArgs: 2 }],
+        // A test's helpers sit beside the cases that use them.
+        "unicorn/consistent-function-scoping": "off",
         // Every `expect` inside @effect/vitest's `it.effect` reads as outside a test.
         "vitest/no-standalone-expect": "off",
         // Tests import `it` and `expect` from Vitest rather than use globals.

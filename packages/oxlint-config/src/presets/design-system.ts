@@ -11,7 +11,7 @@ import type { OxlintConfig } from "vite-plus/lint";
  * your own configuration. `outtrue` is an optional peer, as `@shadcn/lint` is
  * for the `shadcn` preset, whose rules these cover: extend one of the two.
  */
-export const outtrue = {
+export const designSystem = {
   plugins: [],
   jsPlugins: [{ name: "design-system", specifier: "outtrue" }],
   rules: {

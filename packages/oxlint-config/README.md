@@ -22,7 +22,7 @@ The package exports presets that you combine with Oxlint's `extends`, one per co
 | `stylistic` | Braces on every block and blank lines around multiline statements |
 | `vitest` | Vitest's and Landmines' rules in test files, and no in-source tests |
 | `shadcn` | `@shadcn/lint`'s design-system rules, for a Tailwind v4 component library |
-| `outtrue` | Outtrue's 23 design-system rules, for a React and Tailwind v4 design system |
+| `designSystem` | Outtrue's 23 design-system rules, for a React and Tailwind v4 design system |
 | `effect()` | `@effect/tsgo`'s and oxlint-plugin-effect's rules and Tractorbeam's Effect rules, for an Effect codebase |
 
 Two more exports are rule sets for an override's `files`, not presets: `playwright`, Playwright's rules, and `effectNativeOff()`, which lifts Effect's native-API rules from code that isn't Effect.
@@ -148,9 +148,9 @@ export default defineConfig({
 });
 ```
 
-## Outtrue
+## Design system
 
-The `outtrue` preset enables all 23 of [Outtrue](https://github.com/jakubkrehel/outtrue)'s rules as errors. Outside the primitives, a `className` may only place a component (`layout-only-classname`), lengths and colors come from the theme's scale and tokens (`no-raw-values`, `semantic-tokens-only`, `known-tokens`, `no-theme-overrides`), raw `<button>`s and the libraries the design system wraps, such as Base UI and Radix, are used only through its primitives (`no-rebuilt-primitives`, `wrapped-libraries`), and imports run one way between layers and product surfaces (`one-way-imports`, `no-cross-surface-imports`). Primitives get closed `variant` and `size` unions, apply the `className` they accept, and are named for what they are. The rules cover what the `shadcn` preset's do, so extend one of the two. [Outtrue's options](https://github.com/jakubkrehel/outtrue/blob/main/OPTIONS.md) list each rule's settings.
+The `designSystem` preset enables all 23 of [Outtrue](https://github.com/jakubkrehel/outtrue)'s rules as errors. Outside the primitives, a `className` may only place a component (`layout-only-classname`), lengths and colors come from the theme's scale and tokens (`no-raw-values`, `semantic-tokens-only`, `known-tokens`, `no-theme-overrides`), raw `<button>`s and the libraries the design system wraps, such as Base UI and Radix, are used only through its primitives (`no-rebuilt-primitives`, `wrapped-libraries`), and imports run one way between layers and product surfaces (`one-way-imports`, `no-cross-surface-imports`). Primitives get closed `variant` and `size` unions, apply the `className` they accept, and are named for what they are. The rules cover what the `shadcn` preset's do, so extend one of the two. [Outtrue's options](https://github.com/jakubkrehel/outtrue/blob/main/OPTIONS.md) list each rule's settings.
 
 The rules find the primitives through Oxlint's `settings`, which `extends` doesn't carry, so set them in your configuration. Folders are read from the nearest `package.json`, so one setting covers every package of a monorepo linted from its root:
 
@@ -159,12 +159,19 @@ pnpm add -D outtrue
 ```
 
 ```typescript
-import { antiSlop, core, options, outtrue, react, stylistic } from "@tractorbeam/oxlint-config";
+import {
+  antiSlop,
+  core,
+  designSystem,
+  options,
+  react,
+  stylistic,
+} from "@tractorbeam/oxlint-config";
 import { defineConfig } from "vite-plus";
 
 export default defineConfig({
   lint: {
-    extends: [core, antiSlop, react, stylistic, outtrue],
+    extends: [core, antiSlop, react, stylistic, designSystem],
     options,
     plugins: [],
     settings: { "design-system": { primitives: "src/components/ui" } },

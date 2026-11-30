@@ -29,8 +29,12 @@ export const react = {
   jsPlugins: [
     { name: "ui", specifier: "@tractorbeam/oxlint-config/ui" },
     { name: "react-doctor", specifier: "@tractorbeam/oxlint-config/react-doctor" },
+    { name: "landmines", specifier: "@tractorbeam/oxlint-config/landmines" },
   ],
   rules: {
+    // A Tailwind container-query variant such as `@md:` on the element that
+    // declares the container never matches.
+    "landmines/no-self-container-query": "error",
     "jsx-a11y/anchor-has-content": "warn",
     "jsx-a11y/autocomplete-valid": "warn",
     "jsx-a11y/click-events-have-key-events": "warn",

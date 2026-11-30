@@ -12,9 +12,7 @@ export const options = {
 /** The categories, import and promise rules, and shared rules every project gets. */
 export const core = {
   plugins: ["import", "promise"],
-  jsPlugins: [
-    { name: "landmines-structure", specifier: "@tractorbeam/oxlint-config/landmines-structure" },
-  ],
+  jsPlugins: [{ name: "landmines", specifier: "@tractorbeam/oxlint-config/landmines" }],
   categories: {
     correctness: "error",
     suspicious: "error",
@@ -23,7 +21,10 @@ export const core = {
   },
   rules: {
     // A package declares its entry points instead of exporting `./src/*`.
-    "landmines-structure/package-exports": "error",
+    "landmines/package-exports": "error",
+    // A rejection handler that discards the error, as in
+    // `void p.catch(() => {})`, makes the failure disappear.
+    "landmines/no-silent-catch": "error",
     "max-lines": "off",
     "max-lines-per-function": "off",
     "no-inline-comments": ["warn", { ignorePattern: "#__PURE__|@__PURE__" }],

@@ -16,12 +16,13 @@ The package exports presets that you combine with Oxlint's `extends`, one per co
 
 | Preset | What it brings |
 | --- | --- |
-| `core` | The `correctness`, `suspicious`, and `perf` categories as errors and `pedantic` as warnings, the `import` and `promise` plugins, Landmines' `package-exports`, and the shared rules |
+| `core` | The `correctness`, `suspicious`, and `perf` categories as errors and `pedantic` as warnings, the `import` and `promise` plugins, Landmines' `package-exports` and `no-silent-catch`, and the shared rules |
 | `antiSlop` | A selected set of anti-slop's generic rules, as errors |
-| `react` | React, React Performance, and JSX accessibility rules, Tractorbeam's UI rules, and React Doctor's rules in JSX files |
+| `react` | React, React Performance, and JSX accessibility rules, Tractorbeam's UI rules, Landmines' `no-self-container-query`, and React Doctor's rules in JSX files |
 | `stylistic` | Braces on every block and blank lines around multiline statements |
 | `vitest` | Vitest's and Landmines' rules in test files, and no in-source tests |
 | `shadcn` | `@shadcn/lint`'s design-system rules, for a Tailwind v4 component library |
+| `outtrue` | Outtrue's 23 design-system rules, for a React and Tailwind v4 design system |
 | `effect()` | `@effect/tsgo`'s and oxlint-plugin-effect's rules and Tractorbeam's Effect rules, for an Effect codebase |
 
 Two more exports are rule sets for an override's `files`, not presets: `playwright`, Playwright's rules, and `effectNativeOff()`, which lifts Effect's native-API rules from code that isn't Effect.
@@ -101,7 +102,9 @@ export default defineConfig({
 });
 ```
 
-`vitest/valid-expect` allows a second argument, the message that labels an assertion's failure. Rules that misread @effect/vitest's `it.effect`, such as `no-standalone-expect`, are off, as are the hook, conditional-expect, and global-import rules and the matcher and layout preferences. In test files, two rules from [Landmines](https://github.com/interfere-inc/landmines) keep tests honest: `landmines-testing/no-test-doubles` reports module mocks, stubbed globals, and fake implementations, which replace the behavior a test should exercise, and `landmines-testing/no-flake-masking` reports test retries and raised timeouts. `landmines-testing/no-fixed-sleep` and `landmines-testing/no-unsignaled-poll` report a test that sleeps a fixed time or polls without a signal to wait on, and `landmines-testing/strict-msw` an MSW server that lets unhandled requests through. `landmines-structure/test-file-names` asks tests, fixtures, and test helpers to end in `.test.ts`, `.fixture.ts`, and `.test-utils.ts`; Landmines' `colocated-tests` is off, so tests may live in a package's own `test/` directory. `no-flake-masking` accepts a per-file allowlist with an exact count, `{ allow: { "test/live/slow.test.ts": 2 } }`, for adopting it in an existing codebase; a file with fewer violations than its allowance is reported too, so the list only shrinks. Everywhere else, `vitest-style/no-in-source-tests` reports `if (import.meta.vitest)` blocks: Vitest no longer collects them, so a test left in a module never runs.
+`vitest/valid-expect` allows a second argument, the message that labels an assertion's failure. Rules that misread @effect/vitest's `it.effect`, such as `no-standalone-expect`, are off, as are the hook, conditional-expect, and global-import rules and the matcher and layout preferences.
+
+[Landmines](https://github.com/interfere-inc/landmines)' recommended rules keep tests honest. In test files, `landmines/no-test-doubles` reports module mocks, stubbed globals, and fake implementations, which replace the behavior a test should exercise, and `landmines/no-fixed-sleep` a test that sleeps a fixed time. `no-cold-start-in-test` and `no-cold-import-in-test` report a process, runtime, or module started cold inside a test, whose timeout then measures the start; `no-elapsed-time-bound` a wall-clock upper bound; `no-stale-render-assertion` a hook's value read after polling other state; and, in browser tests, `no-styling-class-assertion` and `no-clipboard-read-text` an assertion on Tailwind classes and a read of the shared clipboard. Landmines finds the rest in test, fixture, and test-utils files, test directories, and test configuration wherever they live: `no-flake-masking` reports retries and raised timeouts, `no-unsignaled-poll` polling without a signal to wait on, `no-shared-signal` a timeout signal or abort controller a file's tests share, `no-imported-mutation` a test that mutates an imported module's object, `no-project-max-workers` a `maxWorkers` that a Vitest project ignores, and `strict-msw` an MSW server that lets unhandled requests through. `no-conditional-expect` and `no-parameter-branch` are off, since a test may branch on its case's data. `landmines/test-file-names` asks tests, fixtures, and test helpers to end in `.test.ts`, `.fixture.ts`, and `.test-utils.ts`; Landmines' `colocated-tests` is off, so tests may live in a package's own `test/` directory. The rules that count, such as `no-flake-masking` and `no-fixed-sleep`, accept a per-file allowlist with an exact count, `{ allow: { "test/live/slow.test.ts": 2 } }`, for adopting them in an existing codebase; a file with fewer violations than its allowance is reported too, so the list only shrinks. Everywhere else, `vitest-style/no-in-source-tests` reports `if (import.meta.vitest)` blocks: Vitest no longer collects them, so a test left in a module never runs.
 
 ## React
 
@@ -144,6 +147,34 @@ export default defineConfig({
   },
 });
 ```
+
+## Outtrue
+
+The `outtrue` preset enables all 23 of [Outtrue](https://github.com/jakubkrehel/outtrue)'s rules as errors. Outside the primitives, a `className` may only place a component (`layout-only-classname`), lengths and colors come from the theme's scale and tokens (`no-raw-values`, `semantic-tokens-only`, `known-tokens`, `no-theme-overrides`), raw `<button>`s and the libraries the design system wraps, such as Base UI and Radix, are used only through its primitives (`no-rebuilt-primitives`, `wrapped-libraries`), and imports run one way between layers and product surfaces (`one-way-imports`, `no-cross-surface-imports`). Primitives get closed `variant` and `size` unions, apply the `className` they accept, and are named for what they are. The rules cover what the `shadcn` preset's do, so extend one of the two. [Outtrue's options](https://github.com/jakubkrehel/outtrue/blob/main/OPTIONS.md) list each rule's settings.
+
+The rules find the primitives through Oxlint's `settings`, which `extends` doesn't carry, so set them in your configuration. Folders are read from the nearest `package.json`, so one setting covers every package of a monorepo linted from its root:
+
+```bash
+pnpm add -D outtrue
+```
+
+```typescript
+import { antiSlop, core, options, outtrue, react, stylistic } from "@tractorbeam/oxlint-config";
+import { defineConfig } from "vite-plus";
+
+export default defineConfig({
+  lint: {
+    extends: [core, antiSlop, react, stylistic, outtrue],
+    options,
+    plugins: [],
+    settings: { "design-system": { primitives: "src/components/ui" } },
+  },
+});
+```
+
+`index-in-sync` checks a Markdown index of the components, `src/design-system/INDEX.md` unless its `index` option names another, and reports a missing one, so turn it off in a project without one. `complete-composition` and `no-deprecated` check only the parts and renames their options list.
+
+In a codebase that already breaks the rules, `oxlint --fix` rewrites what has one exact replacement, and Outtrue's `withBaseline` records the rest so that only new violations fail.
 
 ## Effect
 

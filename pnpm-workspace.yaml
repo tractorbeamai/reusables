@@ -13,7 +13,7 @@ catalog:
   "@tailwindcss/vite": 4.3.5
   "@vitejs/plugin-react": 6.3.0
   "@effect/tsgo": 0.70.0
-  "@interfere/landmines": 0.1.1
+  "@interfere/landmines": 0.4.0
   "@nkzw/oxlint-config": 3.0.1
   "@stylistic/eslint-plugin": 6.0.1
   "@oxlint/plugins": 1.94.0
@@ -43,3 +43,4 @@ catalog:
 minimumReleaseAgeExclude:
   - "@tractorbeam/pnpm-plugin-tractorbeam-defaults"
   - "@nkzw/oxlint-config@3.0.1"
+  - outtrue@0.5.0

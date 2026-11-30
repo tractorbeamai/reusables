@@ -9,8 +9,7 @@ export const vitest = {
   plugins: [],
   jsPlugins: [
     { name: "vitest-style", specifier: "@tractorbeam/oxlint-config/vitest-style" },
-    { name: "landmines-testing", specifier: "@tractorbeam/oxlint-config/landmines-testing" },
-    { name: "landmines-structure", specifier: "@tractorbeam/oxlint-config/landmines-structure" },
+    { name: "landmines", specifier: "@tractorbeam/oxlint-config/landmines" },
   ],
   rules: {
     // Vitest no longer collects `if (import.meta.vitest)` blocks, so a test
@@ -19,29 +18,52 @@ export const vitest = {
     // Tests, fixtures, and test helpers end in `.test.ts`, `.fixture.ts`, and
     // `.test-utils.ts`. Landmines' `colocated-tests` stays off: tests may live
     // in a package's own `test/` directory.
-    "landmines-structure/test-file-names": "error",
+    "landmines/test-file-names": "error",
+    // Landmines finds these in test, fixture, and test-utils files, test
+    // directories, and Vitest and Playwright configuration, wherever they
+    // live: no retries or raised timeouts, which hide a flake; no polling a
+    // recorder or a clock deadline in place of awaiting an event; no timeout
+    // signal or abort controller shared by a file's tests; no mutating an
+    // imported module's object; and no `maxWorkers` in a Vitest project,
+    // which ignores it.
+    "landmines/no-flake-masking": "error",
+    "landmines/no-unsignaled-poll": "error",
+    "landmines/no-shared-signal": "error",
+    "landmines/no-imported-mutation": "error",
+    "landmines/no-project-max-workers": "error",
+    // An MSW server fails on a request no handler matches.
+    "landmines/strict-msw": "error",
   },
   overrides: [
     {
       files: ["**/*.{test,spec}.{ts,tsx,mts,cts,js,jsx,mjs,cjs}"],
       plugins: ["vitest"],
       rules: {
-        // A test exercises the real dependency, not a mock of it, and a flaky
-        // test is fixed, not retried, given longer to pass, or made to sleep
-        // or poll without a signal to wait on.
-        "landmines-testing/no-test-doubles": "error",
-        "landmines-testing/no-flake-masking": "error",
-        "landmines-testing/no-fixed-sleep": "error",
-        "landmines-testing/no-unsignaled-poll": "error",
-        // An MSW server fails on a request no handler matches.
-        "landmines-testing/strict-msw": "error",
+        // A test exercises the real dependency, not a mock of it, and awaits
+        // what it waits for rather than sleeping.
+        "landmines/no-test-doubles": "error",
+        "landmines/no-fixed-sleep": "error",
+        // A test's timeout measures the test, not a process, runtime, or
+        // module started cold inside it: start or import those in `beforeAll`.
+        "landmines/no-cold-start-in-test": "error",
+        "landmines/no-cold-import-in-test": "error",
+        // Wall-clock bounds fail on a loaded runner; a hook's value read after
+        // polling other state is stale; Tailwind classes stand in for the
+        // accessible state they encode; and parallel browser tests share one
+        // clipboard.
+        "landmines/no-elapsed-time-bound": "error",
+        "landmines/no-stale-render-assertion": "error",
+        "landmines/no-styling-class-assertion": "error",
+        "landmines/no-clipboard-read-text": "error",
         // `expect(value, message)` labels the assertion's failure.
         "vitest/valid-expect": ["error", { maxArgs: 2 }],
         // Every `expect` inside @effect/vitest's `it.effect` reads as outside a test.
         "vitest/no-standalone-expect": "off",
         // Tests import `it` and `expect` from Vitest rather than use globals.
         "vitest/no-importing-vitest-globals": "off",
-        // A test may branch on its case's data, as a table's cases do.
+        // A test may branch on its case's data, as a table's cases do, so
+        // Landmines' `no-conditional-expect` and `no-parameter-branch` stay
+        // off too.
         "vitest/no-conditional-expect": "off",
         "vitest/no-conditional-in-test": "off",
         // Hooks and top-level tests are how a file shares setup; a `describe`

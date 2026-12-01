@@ -1,5 +1,11 @@
 # @tractorbeam/pnpm-plugin-tractorbeam-defaults
 
+## 0.5.0
+
+### Minor Changes
+
+- 9009029: Exempt `outtrue` from the release-age gate, so `@tractorbeam/oxlint-config` can adopt its design-system rules as each release lands.
+
 ## 0.4.0
 
 ### Minor Changes

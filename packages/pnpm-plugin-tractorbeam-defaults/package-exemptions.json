@@ -12,7 +12,8 @@
       "alchemy",
       "@alchemy.run/*",
       "@alchemy.dev/*",
-      "@distilled.cloud/*"
+      "@distilled.cloud/*",
+      "outtrue"
     ]
   }
 }

@@ -19,7 +19,8 @@
         "alchemy",
         "@alchemy.run/**",
         "@alchemy.dev/**",
-        "@distilled.cloud/**"
+        "@distilled.cloud/**",
+        "outtrue"
       ],
       "minimumReleaseAge": "0 days"
     }

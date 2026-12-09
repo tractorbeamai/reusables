@@ -9,36 +9,36 @@ packages:
 catalogMode: strict
 
 catalog:
-  "@changesets/cli": 3.0.3
+  "@changesets/cli": 3.1.0
   "@tailwindcss/vite": 4.3.5
-  "@vitejs/plugin-react": 6.3.0
-  "@effect/tsgo": 0.70.0
+  "@vitejs/plugin-react": 6.3.1
+  "@effect/tsgo": 0.76.2
   "@interfere/landmines": 0.4.0
-  "@nkzw/oxlint-config": 3.0.1
-  "@stylistic/eslint-plugin": 6.0.1
+  "@nkzw/oxlint-config": 4.1.1
+  "@stylistic/eslint-plugin": 6.1.0
   "@oxlint/plugins": 1.94.0
-  "@types/node": 26.6.6
+  "@types/node": 26.6.11
   eslint-plugin-playwright: 2.12.2
-  oxfmt: 0.79.0
-  oxlint: 1.94.0
+  oxfmt: 0.82.0
+  oxlint: 1.97.0
   # K-Mistele's anti-slop fork, which has no releases; bump the commit by hand.
   oxlint-plugin-react-doctor: 0.9.23
   oxlint-plugin-anti-slop: github:k-mistele/anti-slop#13b020367525e8c6efe6cede8f387697b2a8d907
   # Type-aware rules run on tsrs; `effect-tsgo patch --oxlint` still requires
   # tsgolint installed.
-  oxlint-tsgolint: 7.0.2007
+  oxlint-tsgolint: 7.0.2009
   parse5: 8.1.1
-  postcss: 8.5.33
+  postcss: 8.5.34
   postcss-value-parser: 4.2.0
   react: 19.3.1
   react-dom: 19.3.1
   tailwindcss: 4.3.5
   tinyglobby: 0.2.17
-  tsrs: 0.25.0-ts7.1.0-beta
+  tsrs: 7.1.0-beta.tsrs7
   typescript: 7.0.2
-  vite: npm:@voidzero-dev/vite-plus-core@8.3.8000
-  vite-plus: 1.7.0
-  vitest: 5.1.0
+  vite: npm:@voidzero-dev/vite-plus-core@8.4.0
+  vite-plus: 1.9.0
+  vitest: 5.1.2
   vite-plugin-singlefile: 2.3.4
 minimumReleaseAgeExclude:
   - "@tractorbeam/pnpm-plugin-tractorbeam-defaults"

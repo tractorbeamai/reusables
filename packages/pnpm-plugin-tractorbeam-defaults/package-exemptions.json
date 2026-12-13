@@ -3,6 +3,7 @@
   "exempt_packages": {
     "npm": [
       "@tractorbeam/*",
+      "@earendil-works/*",
       "@cloudflare/*",
       "miniflare",
       "wrangler",

@@ -10,6 +10,7 @@
       ],
       "matchPackageNames": [
         "@tractorbeam/**",
+        "@earendil-works/**",
         "@cloudflare/**",
         "miniflare",
         "wrangler",

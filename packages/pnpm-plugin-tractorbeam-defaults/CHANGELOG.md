@@ -1,5 +1,11 @@
 # @tractorbeam/pnpm-plugin-tractorbeam-defaults
 
+## 0.5.1
+
+### Patch Changes
+
+- bfb1298: Exempt `@earendil-works/*` packages from the minimum release age.
+
 ## 0.5.0
 
 ### Minor Changes

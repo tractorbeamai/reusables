@@ -10,7 +10,7 @@
   ],
   postUpgradeTasks: {
     commands: [
-      "npx --yes --ignore-scripts --package corepack@0.36.0 corepack pnpm install --lockfile-only --ignore-scripts --no-frozen-lockfile",
+      "npx --yes --ignore-scripts --package corepack@0.37.0 corepack pnpm install --lockfile-only --ignore-scripts --no-frozen-lockfile",
     ],
     fileFilters: ["pnpm-lock.yaml"],
     executionMode: "branch",

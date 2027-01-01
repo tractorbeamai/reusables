@@ -23,7 +23,7 @@ catalog:
   oxlint: 1.98.0
   # K-Mistele's anti-slop fork, which has no releases; bump the commit by hand.
   oxlint-plugin-react-doctor: 0.9.23
-  oxlint-plugin-anti-slop: github:k-mistele/anti-slop#13b020367525e8c6efe6cede8f387697b2a8d907
+  oxlint-plugin-anti-slop: github:k-mistele/anti-slop#53084c96e2a81387461c3f4704d57d9d7b38c865
   # Type-aware rules run on tsrs; `effect-tsgo patch --oxlint` still requires
   # tsgolint installed.
   oxlint-tsgolint: 7.1.2000
